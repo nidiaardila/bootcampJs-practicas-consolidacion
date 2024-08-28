@@ -3,45 +3,39 @@ body {
     line-height: 1.6;
     background-color: #f8f9fa;
     color: #333;
-    padding-top: 60px; /* Ajusta este valor según la altura exacta de tu navbar */
-
+    padding-top: 60px;
 }
 
-
 h1, h2, h3 {
-    /* color: #007bff; */
     color: #0056b3;
 }
 
-section {
-    padding: 1rem;
+h1, h2 {
+    margin-bottom: 1.5rem;
 }
 
+section {
+    padding: 1.7rem;
+}
 
 /* estilos del .navbar */
 .navbar {
-    z-index: 1000; /* Asegúrate de que el navbar esté siempre por encima */
+    z-index: 1000;
     position: fixed;
     width: 100%;
 }
 
 .logo-name {
     font-family: 'Dancing Script', cursive;
-    font-size: 2.5rem; /* Tamaño general del logo */
-    color: #f3eeee; /* Color principal del texto */
+    font-size: 2rem;
 }
 
 .logo-initials {
-    
-    font-weight: 700; /* Peso más grueso para destacar */
-    color: #007bff; /* Color diferente para las iniciales */
+    font-weight: 700; 
+    color: #007bff; 
     margin-right: 0.1em;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Sombra para dar un efecto tridimensional */
+    text-shadow: 2px 2px 4px rgba(239, 236, 236, 0.3); 
     transition: transform 0.3s ease-in-out;
-}
-
-.logo-initials:hover {
-    transform: scale(1.2); /* Efecto de aumento al pasar el mouse */
 }
 
 /* estilos del about */
@@ -49,19 +43,38 @@ section {
     font-size: 1.2em;
 }
 
+/* estilos de skills */
+#skills ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex; 
+    flex-wrap: wrap;
+    justify-content:space-evenly; 
+}
 
+#skills ul li {
+    background-color: #e9ecef;
+    padding: 12px; 
+    margin: 5px;
+    border-radius: 7px;
+    width: 220px;
+    font-size: 1.1em; 
+    font-weight: bold; 
+    color: #343a40; 
+}
 
+#skills ul li i {
+    margin-right: 8px; 
+}
 
 /* estilos de las card de mis proyectos. */
 .card-title {
-    /* color: #007bff; */
     color: #0056b3;;
 }
 
 .card-title {
     color: #0056b3;
     font-weight: bold;
-    /* text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); */
 }
 
 .card-text {
@@ -72,7 +85,7 @@ section {
 }
 
 .card-title {
-    min-height: 65px; /* Ajusta la altura según lo necesites */  
+    min-height: 65px; 
 }
 
 .card:hover {
@@ -82,27 +95,10 @@ section {
 #projects .card {
     background-color: #e9ecef;
     padding: 20px;
-    border-radius: 5px;
+    border-radius: 7px;
     margin-bottom: 20px;  
 }
 
-
-
-/* estilos de skills */
-#skills ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-#skills ul li {
-    /* background-color: #007bff; */
-    background-color: #e9ecef;
-    /* color: white; */
-    padding: 10px;
-    margin: 5px 0;
-    border-radius: 5px;
-    width: 200px;
-}
 
 /* estilos de contact */
 #contact form {
@@ -120,10 +116,6 @@ section {
     transition: background-color 0.3s ease;
 }
 
-#contact button:hover {
-    background-color: #0056b3;
-}
-
 
 /* estilos footer */
 .social-links {
@@ -138,10 +130,10 @@ section {
 }
 
 .social-links i:hover {
-    font-size: 24px; /* Cambia el tamaño del ícono */
-    color: #ffffff; /* Cambia el color del ícono */
-    margin: 0 10px; /* Añade espacio entre los íconos */
-    transition: color 0.3s ease; /* Suaviza la transición de color al hacer hover */
+    font-size: 24px;
+    color: #ffffff;
+    margin: 0 10px;
+    transition: color 0.3s ease;
     color: #007bff;
 }
 
@@ -152,11 +144,4 @@ footer {
     color: #fff;
     border-top: 2px solid #007bff;
     text-align: center;
-}
-
-
- /* body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
 }
