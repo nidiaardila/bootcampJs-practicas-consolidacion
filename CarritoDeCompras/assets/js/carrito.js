@@ -1,34 +1,58 @@
 class Producto {
     constructor(nombre, precio) {
-      this.nombre = nombre;
-      this.precio = precio;
+      this._nombre = nombre;
+      this._precio = precio;
+    }
+
+    get nombre() { 
+      return this._nombre; 
+    }
+
+    get precio() {
+      return this._precio;
     }
   }
   
   class Carrito {
     constructor() {
-      this.productos = [];
+      this._productos = [];
     }
   
     // Agrega un producto al carrito
     agregarProducto(producto, cantidad) {
-      this.productos.push({ producto, cantidad });
+      //Buscar si el producto ya existe en el carrito
+      const productoYaAgregado = this._productos.find(item => item.producto.nombre === producto.nombre);
+
+      if (productoYaAgregado) {
+        // Si el producto ya está en el carrito, suma la cantidad
+        productoYaAgregado.cantidad += cantidad;
+        alert(`Has agregado ${cantidad} más de ${producto.nombre}. Ahora tienes ${productoYaAgregado.cantidad}.`);
+      } else {
+      this._productos.push({ producto, cantidad });
       alert(`Has agregado ${cantidad} de ${producto.nombre}`);
+      }
     }
   
     // Calcula el total de la compra
     calcularTotal() {
-      return this.productos.reduce((total, item) => total + (item.producto.precio * item.cantidad), 0);
+      return this._productos.reduce((total, item) => total + (item.producto.precio * item.cantidad), 0);
     }
   
     // Muestra los detalles de la compra
     mostrarDetallesCompra() {
       let detalles = "Detalles de tu compra:\n";
-      this.productos.forEach(item => {
-        detalles += `${item.cantidad} x ${item.producto.nombre} - $${item.producto.precio * item.cantidad}\n`;
+      this._productos.forEach(item => {
+        detalles += `${item.cantidad}  ${item.producto.nombre} = $${item.producto.precio * item.cantidad}\n`;
       });
       detalles += `Total de la compra: $${this.calcularTotal()}`;
       alert(detalles);
+    }
+
+    // Función que finaliza la compra
+    finalizarCompra(carrito) {
+      // Mostrar detalles y total de la compra
+      carrito.mostrarDetallesCompra();
+      alert(`Gracias por tu compra, Vuelve pronto`);
     }
   }
   
@@ -89,9 +113,8 @@ class Producto {
     }
   
     // Mostrar detalles y finalizar la compra
-    carrito.mostrarDetallesCompra();
+    carrito.finalizarCompra(carrito);
   }
   
   // Iniciar el proceso de compra
-  iniciarCompra();
-  
+  iniciarCompra(); 
