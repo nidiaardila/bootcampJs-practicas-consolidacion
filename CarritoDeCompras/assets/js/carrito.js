@@ -38,15 +38,19 @@ class Producto {
       return this._productos.reduce((total, item) => total + (item.producto.precio * item.cantidad), 0);
     }
   
-    // Muestra los detalles de la compra
+    // Muestrar los detalles de la compra
     mostrarDetallesCompra() {
       let detalles = "Detalles de tu compra:\n";
       this._productos.forEach(item => {
-        detalles += `${item.cantidad}  ${item.producto.nombre} = $${item.producto.precio * item.cantidad}\n`;
+          let totalProducto = (item.producto.precio * item.cantidad).toLocaleString('es-CL', { style: 'currency', currency: 'CLP' });
+          detalles += `${item.cantidad}  ${item.producto.nombre} = ${totalProducto}\n`;
       });
-      detalles += `Total de la compra: $${this.calcularTotal()}`;
+      
+      let totalCompra = this.calcularTotal().toLocaleString('es-CL', { style: 'currency', currency: 'CLP' });
+      detalles += `Total de la compra: ${totalCompra}`;
       alert(detalles);
     }
+  
 
     // Función que finaliza la compra
     finalizarCompra(carrito) {
