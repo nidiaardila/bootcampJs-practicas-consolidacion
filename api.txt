@@ -1,0 +1,28 @@
+Para desarrollar esta aplicación en JavaScript usando POO (Programación Orientada a Objetos) y cumpliendo con los requisitos indicados, vamos a seguir varios pasos:
+
+Diseño de las clases en JavaScript: Crearemos una clase que se encargue de hacer la consulta a la API de Star Wars y devolver la información necesaria (nombre, estatura y peso) para cada personaje.
+
+Uso de fetch() para obtener la información de la API: Cuando el usuario pase el mouse sobre los rangos de números, utilizaremos fetch() para obtener la información desde la API de Star Wars.
+
+Generadores: Utilizaremos generadores en JavaScript para manejar la creación de los bloques dinámicos que contienen la información de los personajes.
+
+Interactividad en el HTML: Utilizaremos eventos de JavaScript para detectar cuando el mouse entra en cada sección y luego desencadenar la consulta de la API.
+
+Explicación:
+Clase StarWarsAPI:
+
+Se encarga de obtener la información de la API de Star Wars utilizando el método fetch().
+El método getPersonaje(id) obtiene el nombre, estatura y peso de un personaje específico.
+Clase UI:
+
+Contiene un generador generadorPersonajes que itera sobre los personajes y genera bloques HTML con su información.
+El método mostrarPersonajes recibe una lista de personajes y usa el generador para mostrar los resultados en el contenedor HTML.
+Interacción:
+
+Cuando el usuario mueve el mouse sobre cada sección, el evento mouseenter obtiene el rango de IDs de los personajes (del 1 al 5, del 6 al 11, etc.).
+Se llama a la API para obtener la información de los personajes en ese rango y luego se muestra en el contenedor usando el generador.
+Paso 3: Estilos (Opcional)
+Puedes agregar estilos adicionales para mejorar el diseño o agregar animaciones utilizando CSS o bibliotecas como jQuery, pero lo básico ya está implementado en este código.
+
+Resultado:
+Cuando el usuario pase el mouse sobre las secciones, la aplicación cargará dinámicamente la información de los personajes de Star Wars y la mostrará en el bloque correspondiente.

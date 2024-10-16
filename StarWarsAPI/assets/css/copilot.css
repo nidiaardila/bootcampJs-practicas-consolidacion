@@ -1,0 +1,134 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f0f0f0;
+}
+
+
+h1 {
+    color: #333;
+}
+
+.ranges {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.range {
+    margin: 10px;
+    padding: 20px 20px 20px 40px; /* Ajustado para espacio para el punto */
+    color: #333;
+    cursor: pointer;
+    width: 20%;
+    box-sizing: border-box;
+    text-align: left;
+    position: relative;
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    transition: transform 0.3s; /* Animación al pasar el cursor */
+}
+
+.range:hover {
+    transform: scale(1.05); /* Efecto de escala al pasar el cursor */
+}
+
+.range.red::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background-color: #ff9999; /* Tono más suave de rojo */
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.range.green::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background-color: #99cc99; /* Tono más suave de verde */
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.range.blue::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background-color: #9999ff; /* Tono más suave de azul */
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#characters-1-5,
+#characters-6-10,
+#characters-11-15 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.character {
+    background-color: #fff;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 10px;
+    width: 200px;
+    text-align: left;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    transition: transform 0.3s; /* Animación al pasar el cursor */
+}
+
+.character:hover {
+    transform: scale(1.05); /* Efecto de escala al pasar el cursor */
+}
+
+.character-1-5::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: #ff9999; /* Tono más suave de rojo */
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    left: 10px;
+    top: 15px;
+}
+
+.character-6-10::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: #99cc99; /* Tono más suave de verde */
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    left: 10px;
+    top: 15px;
+}
+
+.character-11-15::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: #9999ff; /* Tono más suave de azul */
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    left: 10px;
+    top: 15px;
+}

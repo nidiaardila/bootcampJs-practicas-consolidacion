@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Nidia Ardila">
+    <title>API Star Wars</title>
+    <script defer src="./assets/js/copilot.js"></script>
+    <link rel="shortcut icon" href="./assets/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="./assets/css/copilot.css">
+   
+</head>
+<body>
+
+    <header>
+        <h1>Dimensiones de la vida real de los personajes de Star Wars</h1>
+    </header>
+    
+    <main>
+        <div class="ranges">
+            <div class="range red" onclick="loadCharacter(1, 5, 'characters-1-5')">
+                <h3>Personajes 1 - 5</h3>
+                <p>Información sobre personajes populares.</p>
+            </div>
+            <div class="range green" onclick="loadCharacter(6, 10, 'characters-6-10')">
+                <h3>Personajes 6 - 10</h3>
+                <p>Más personajes icónicos de Star Wars.</p>
+            </div>
+            <div class="range blue" onclick="loadCharacter(11, 15, 'characters-11-15')">
+                <h3>Personajes 11 - 15</h3>
+                <p>Explora más del universo de Star Wars.</p>
+            </div>
+        </div>
+
+        <section class="characters-section">
+            <div id="characters-1-5" class="characters-grid"></div>
+            <div id="characters-6-10" class="characters-grid"></div>
+            <div id="characters-11-15" class="characters-grid"></div>
+        </section>
+    </main>
+    
+</body>
+</html> 
