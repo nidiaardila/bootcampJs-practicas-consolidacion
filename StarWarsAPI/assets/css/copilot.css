@@ -2,133 +2,183 @@ body {
     font-family: Arial, sans-serif;
     text-align: center;
     background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
 }
-
 
 h1 {
     color: #333;
+    margin-top: 20px;
 }
 
+/* Sección de rangos */
 .ranges {
     display: flex;
     justify-content: center;
     margin: 20px 0;
+    flex-direction: column; 
+    align-items: center;
 }
 
 .range {
     margin: 10px;
-    padding: 20px 20px 20px 40px; /* Ajustado para espacio para el punto */
-    color: #333;
+    padding: 8px; 
     cursor: pointer;
-    width: 20%;
+    width: 50%; 
     box-sizing: border-box;
     text-align: left;
     position: relative;
-    border-radius: 10px; /* Bordes redondeados */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
-    transition: transform 0.3s; /* Animación al pasar el cursor */
+    border-radius: 8px;
+    border: 3px solid; 
+    background-color: white;
+    transition: transform 0.3s ease;
+    color: #333;
+}
+
+/* Estilos para los encabezados h4 y los párrafos dentro de .range */
+.range h3 {
+    margin: 0; 
+    font-size: 1rem; 
+}
+
+.range p {
+    margin: 0; 
+    padding-top: 3px; 
+    font-size: 0.9rem; 
+}
+
+
+.range.red {
+    border-color: #ff9999; /* Borde rojo */
+}
+
+.range.green {
+    border-color: #99cc99; /* Borde verde */
+}
+
+.range.blue {
+    border-color: #87ceeb; /* Borde azul cielo */
 }
 
 .range:hover {
-    transform: scale(1.05); /* Efecto de escala al pasar el cursor */
+    transform: scale(1.02); 
 }
 
-.range.red::before {
-    content: '';
-    width: 12px;
-    height: 12px;
-    background-color: #ff9999; /* Tono más suave de rojo */
-    border-radius: 50%;
-    display: inline-block;
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.range.green::before {
-    content: '';
-    width: 12px;
-    height: 12px;
-    background-color: #99cc99; /* Tono más suave de verde */
-    border-radius: 50%;
-    display: inline-block;
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.range.blue::before {
-    content: '';
-    width: 12px;
-    height: 12px;
-    background-color: #9999ff; /* Tono más suave de azul */
-    border-radius: 50%;
-    display: inline-block;
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-#characters-1-5,
-#characters-6-10,
-#characters-11-15 {
+/* Contenedores para las tarjetas de personajes debajo de cada rango */
+.characters-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    margin-top: 20px;
+    width: 50%; 
+    margin-bottom: 20px; 
 }
 
+/* Tarjetas de personajes */
 .character {
-    background-color: #fff;
     border-radius: 5px;
-    padding: 10px;
-    margin: 10px;
-    width: 200px;
+    padding: 7px; 
+    margin: 5px; 
+    width: 155px; 
+    height: auto;
+    min-height: 70px; 
     text-align: left;
     position: relative;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
-    transition: transform 0.3s; /* Animación al pasar el cursor */
+    border: 3px solid;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    color: #333;
 }
 
-.character:hover {
-    transform: scale(1.05); /* Efecto de escala al pasar el cursor */
+.character h2 {
+    /* font-size: 0.85rem;  */
+    margin: 0 0 5px;
 }
 
-.character-1-5::before {
-    content: '';
-    width: 10px;
-    height: 10px;
-    background-color: #ff9999; /* Tono más suave de rojo */
-    border-radius: 50%;
-    display: inline-block;
-    position: absolute;
-    left: 10px;
-    top: 15px;
+.character p {
+    /* font-size: 1 rem;  */
+    margin: 1px; 
 }
 
-.character-6-10::before {
-    content: '';
-    width: 10px;
-    height: 10px;
-    background-color: #99cc99; /* Tono más suave de verde */
-    border-radius: 50%;
-    display: inline-block;
-    position: absolute;
-    left: 10px;
-    top: 15px;
+/* Colores de los bordes de las tarjetas de personajes */
+.character-1-5 {
+    border-color: #ff9999; /* Borde rojo */
 }
 
-.character-11-15::before {
-    content: '';
-    width: 10px;
-    height: 10px;
-    background-color: #9999ff; /* Tono más suave de azul */
-    border-radius: 50%;
-    display: inline-block;
-    position: absolute;
-    left: 10px;
-    top: 15px;
+.character-6-10 {
+    border-color: #99cc99; /* Borde verde */
 }
+
+.character-11-15 {
+    border-color: #87ceeb; /* Borde azul cielo */
+}
+
+
+/* Ajustes para pantallas medianas (tabletas) */
+@media (max-width: 768px) {
+    .range {
+        width: 70%; 
+    }
+
+    .characters-container {
+        width: 70%;
+    }
+
+    .character {
+        width: 110px; 
+        min-height: 60px;
+    }
+}
+
+/* Ajustes para pantallas pequeñas (teléfonos móviles) */
+@media (max-width: 480px) {
+    .range {
+        width: 95%; 
+    }
+
+    .characters-container {
+        width: 95%; 
+    }
+
+    .character {
+        width: 100px; 
+        min-height: 60px; 
+    }
+
+    h1 {
+        font-size: 1.5rem; 
+    }
+}
+
+
+
+
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    left: 0;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-content p {
+    margin: 5px 0; 
+    font-size: 0.9rem;
+}
+
+/* Opcional: ajuste para pantallas pequeñas */
+@media (max-width: 480px) {
+    .footer-content p {
+        font-size: 0.8rem; 
+    }
+}
+
