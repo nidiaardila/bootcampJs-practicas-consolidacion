@@ -1,27 +1,23 @@
 body {
     font-family: Arial, sans-serif;
     text-align: center;
-    background-color: #f0f0f0;
     margin: 0;
     padding: 20px;
-}
-
-h1 {
-    color: #333;
-    margin-top: 20px;
+    background-image: url('../img/star-wars-space.jpg');
+    background-size: cover; 
+    background-position: center; 
+    height: 95vh; 
 }
 
 /* Sección de rangos */
 .ranges {
     display: flex;
     justify-content: center;
-    margin: 20px 0;
     flex-direction: column; 
     align-items: center;
 }
 
 .range {
-    margin: 10px;
     padding: 8px; 
     cursor: pointer;
     width: 50%; 
@@ -31,14 +27,13 @@ h1 {
     border-radius: 8px;
     border: 3px solid; 
     background-color: white;
-    transition: transform 0.3s ease;
+    transition: transform 0.2s ease;
     color: #333;
 }
 
-/* Estilos para los encabezados h4 y los párrafos dentro de .range */
 .range h3 {
     margin: 0; 
-    font-size: 1rem; 
+    font-size: 1rem;
 }
 
 .range p {
@@ -47,24 +42,25 @@ h1 {
     font-size: 0.9rem; 
 }
 
-
 .range.red {
-    border-color: #ff9999; /* Borde rojo */
+    border-color: #FFFF00; 
+    background-color: #f3f5c5;
 }
 
 .range.green {
-    border-color: #99cc99; /* Borde verde */
+    border-color: #00FF00; 
+    background-color: #c2e4c7;
 }
 
 .range.blue {
-    border-color: #87ceeb; /* Borde azul cielo */
+    border-color: #00BFFF; 
+    background-color: #c4dae2;
 }
 
 .range:hover {
     transform: scale(1.02); 
 }
 
-/* Contenedores para las tarjetas de personajes debajo de cada rango */
 .characters-container {
     display: flex;
     flex-wrap: wrap;
@@ -75,39 +71,72 @@ h1 {
 
 /* Tarjetas de personajes */
 .character {
+    display: flex;
+    flex-direction: column; 
     border-radius: 5px;
-    padding: 7px; 
-    margin: 5px; 
-    width: 155px; 
+    padding: 7px;
+    margin: 1px; 
+    width: 125px; 
     height: auto;
     min-height: 70px; 
     text-align: left;
     position: relative;
     border: 3px solid;
-    background-color: white;
+    background-color: rgb(200, 197, 197);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
     color: #333;
 }
 
-.character h2 {
-    margin: 0 0 5px;
-}
-
 .character p {
-    margin: 1px; 
+    margin-top: 0;
+    margin-bottom: 0;
+
 }
 
-/* Colores de los bordes de las tarjetas de personajes */
+.character h4 {
+    margin-top: 0;
+    margin-bottom: 0; 
+}
+
 .character-1-5 {
-    border-color: #ff9999; /* Borde rojo */
+    border-color: #FFFF00;  
 }
 
 .character-6-10 {
-    border-color: #99cc99; /* Borde verde */
+    border-color: #00FF00;
 }
 
 .character-11-15 {
-    border-color: #87ceeb; /* Borde azul cielo */
+    border-color: #00BFFF;
+}
+
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    left: 0;
+}
+
+.swal2-popup {
+    background-image: url('../img/yoda.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.yoda-alert {
+    color: #f0e68c;
+}
+
+.swal2-title {
+    color: #e6db74; 
+}
+
+.swal2-confirm {
+    background-color: #6b8e23;
+    color: white;
 }
 
 /* Ajustes para pantallas medianas */
@@ -143,35 +172,5 @@ h1 {
 
     h1 {
         font-size: 1.5rem; 
-    }
-}
-
-footer {
-    background-color: #333;
-    color: #fff;
-    text-align: center;
-    padding: 10px 0;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    left: 0;
-}
-
-.footer-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.footer-content p {
-    margin: 5px 0; 
-    font-size: 0.9rem;
-}
-
-/* Opcional: ajuste para pantallas pequeñas */
-@media (max-width: 480px) {
-    .footer-content p {
-        font-size: 0.8rem; 
     }
 }

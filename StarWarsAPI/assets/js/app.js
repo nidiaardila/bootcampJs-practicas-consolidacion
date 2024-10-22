@@ -1,12 +1,11 @@
 
-
 const state = {
     '1-5': createCharacterGenerator(1, 5),
     '6-10': createCharacterGenerator(6, 10),
     '11-15': createCharacterGenerator(11, 15)
 };
 
-// Función generadora que devuelve personajes uno a uno
+// Función generadora devuelve personajes uno a uno
 function* createCharacterGenerator(start, end) {
     for (let i = start; i <= end; i++) {
         yield i;  // Devuelve el siguiente personaje (pausa aquí hasta que se llame de nuevo)
@@ -25,7 +24,7 @@ function loadCharacter(start, end) {
         fetchCharacter(characterId, container, sectionKey);
     }else {
         Swal.fire({
-            title: `¡No mas personajes hay en la seccion  ${sectionKey}!`,
+            title: `¡No mas personajes hay en la seccion  ${sectionKey}! Hmmm.`,
             icon: 'info',
             confirmButtonText: 'Ok',
             customClass: {
@@ -35,7 +34,7 @@ function loadCharacter(start, end) {
     }
 }
 
-// Función para obtener los datos del personaje desde la API
+// Función para obtener los datos del personaje de la API
 const BASE_URL = 'https://swapi.dev/api/people';
 
 async function fetchCharacter(id, container, sectionKey) {
@@ -45,15 +44,13 @@ async function fetchCharacter(id, container, sectionKey) {
     container.appendChild(characterElement);
 }
 
-// Crea un nuevo elemento HTML para mostrar el personaje
+// Funcion para crear un nuevo elemento HTML para mostrar el personaje
 function createCharacterElement(character, sectionKey) {
     const div = document.createElement('div');
     div.className = `character character-${sectionKey}`;
     div.innerHTML = `
         <h4>${character.name}</h4>
         <p>Estatura: ${character.height} cm.  Peso: ${character.mass} kg</p>
-
-
     `;
     return div;
 }
