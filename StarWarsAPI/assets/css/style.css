@@ -90,12 +90,10 @@ h1 {
 }
 
 .character h2 {
-    /* font-size: 0.85rem;  */
     margin: 0 0 5px;
 }
 
 .character p {
-    /* font-size: 1 rem;  */
     margin: 1px; 
 }
 
@@ -112,8 +110,7 @@ h1 {
     border-color: #87ceeb; /* Borde azul cielo */
 }
 
-
-/* Ajustes para pantallas medianas (tabletas) */
+/* Ajustes para pantallas medianas */
 @media (max-width: 768px) {
     .range {
         width: 70%; 
@@ -129,7 +126,7 @@ h1 {
     }
 }
 
-/* Ajustes para pantallas pequeñas (teléfonos móviles) */
+/* Ajustes para pantallas pequeñas*/
 @media (max-width: 480px) {
     .range {
         width: 95%; 
@@ -148,9 +145,6 @@ h1 {
         font-size: 1.5rem; 
     }
 }
-
-
-
 
 footer {
     background-color: #333;
@@ -181,4 +175,3 @@ footer {
         font-size: 0.8rem; 
     }
 }
-

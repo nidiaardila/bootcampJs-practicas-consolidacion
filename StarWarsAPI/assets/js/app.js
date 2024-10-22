@@ -23,8 +23,15 @@ function loadCharacter(start, end) {
     
     if (characterId) {
         fetchCharacter(characterId, container, sectionKey);
-    } else {
-        console.log(`No more characters in the range ${sectionKey}`);
+    }else {
+        Swal.fire({
+            title: `¡No mas personajes hay en la seccion  ${sectionKey}!`,
+            icon: 'info',
+            confirmButtonText: 'Ok',
+            customClass: {
+                popup: 'yoda-alert'
+            }
+        });
     }
 }
 
@@ -43,9 +50,10 @@ function createCharacterElement(character, sectionKey) {
     const div = document.createElement('div');
     div.className = `character character-${sectionKey}`;
     div.innerHTML = `
-        <h3>${character.name}</h3>
-        <p>Estatura: ${character.height} cm</p>
-        <p>Peso: ${character.mass} kg</p>
+        <h4>${character.name}</h4>
+        <p>Estatura: ${character.height} cm.  Peso: ${character.mass} kg</p>
+
+
     `;
     return div;
 }

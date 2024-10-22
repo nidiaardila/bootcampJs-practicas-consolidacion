@@ -1,51 +1,26 @@
-
-
-const state = {
-    '1-5': createCharacterGenerator(1, 5),
-    '6-10': createCharacterGenerator(6, 10),
-    '11-15': createCharacterGenerator(11, 15)
-};
-
-// Función generadora que devuelve personajes uno a uno
-function* createCharacterGenerator(start, end) {
-    for (let i = start; i <= end; i++) {
-        yield i;  // Devuelve el siguiente personaje (pausa aquí hasta que se llame de nuevo)
-    }
-}
+// interface.js
+import { state } from './state.js';
+import { fetchCharacter } from './services.js';
+import { createCharacterElement } from './render.js';
 
 // Función para cargar el siguiente personaje usando yield
-function loadCharacter(start, end) {
+export function loadCharacter(start, end) {
     const sectionKey = `${start}-${end}`;
     const container = document.getElementById(`characters-${sectionKey}`);
-    
+
     // Llama al siguiente valor del generador
     const characterId = state[sectionKey].next().value;
-    
+
     if (characterId) {
-        fetchCharacter(characterId, container, sectionKey);
+        fetchCharacter(characterId)
+            .then(character => {
+                const characterElement = createCharacterElement(character, sectionKey);
+                container.appendChild(characterElement);
+            })
+            .catch(error => {
+                console.error('Error fetching character:', error);
+            });
     } else {
         console.log(`No more characters in the range ${sectionKey}`);
     }
-}
-
-// Función para obtener los datos del personaje desde la API
-const BASE_URL = 'https://swapi.dev/api/people';
-
-async function fetchCharacter(id, container, sectionKey) {
-    const response = await fetch(`${BASE_URL}/${id}/`);
-    const character = await response.json();
-    const characterElement = createCharacterElement(character, sectionKey);
-    container.appendChild(characterElement);
-}
-
-// Crea un nuevo elemento HTML para mostrar el personaje
-function createCharacterElement(character, sectionKey) {
-    const div = document.createElement('div');
-    div.className = `character character-${sectionKey}`;
-    div.innerHTML = `
-        <h3>${character.name}</h3>
-        <p>Estatura: ${character.height} cm</p>
-        <p>Peso: ${character.mass} kg</p>
-    `;
-    return div;
 }

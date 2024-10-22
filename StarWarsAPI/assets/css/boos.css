@@ -1,0 +1,232 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f0f0f0;
+    
+    margin: 0;
+    padding: 20px;
+
+
+    background-image: url('../img/star-wars-space.jpg');
+    background-size: cover; /* Hace que la imagen cubra toda la pantalla */
+    background-position: center; /* Centra la imagen */
+    
+    height: 95vh;  /* Hace que el fondo cubra el 100% de la altura de la ventana */
+    margin: 0;  /* Elimina los márgenes para que el fondo cubra toda la página */
+    
+}
+
+/* h1 {
+    color: #333;
+    margin-top: 20px;
+} */
+
+/* Sección de rangos */
+.ranges {
+    display: flex;
+    justify-content: center;
+    /* margin: 20px 0; */
+    flex-direction: column; 
+    align-items: center;
+}
+
+.range {
+    /* margin: 10px; */
+    padding: 8px; 
+    cursor: pointer;
+    width: 50%; 
+    box-sizing: border-box;
+    text-align: left;
+    position: relative;
+    border-radius: 8px;
+    border: 3px solid; 
+    background-color: white;
+    transition: transform 0.2s ease;
+    color: #333;
+}
+
+/* Estilos para los encabezados h4 y los párrafos dentro de .range */
+.range h3 {
+    margin: 0; 
+    font-size: 1rem;
+
+}
+
+.range p {
+    margin: 0; 
+    padding-top: 3px; 
+    font-size: 0.9rem; 
+}
+
+
+.range.red {
+    border-color: #FFFF00; /* Borde rojo */
+    background-color: #f3f5c5;
+}
+
+.range.green {
+    border-color: #00FF00; /* Borde verde */
+    background-color: #c2e4c7;
+}
+
+.range.blue {
+    border-color: #00BFFF; /* Borde azul cielo */
+    background-color: #c4dae2;
+}
+
+.range:hover {
+    transform: scale(1.02); 
+}
+
+/* Contenedores para las tarjetas de personajes debajo de cada rango */
+.characters-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 50%; 
+    margin-bottom: 20px; 
+}
+
+/* Tarjetas de personajes */
+.character {
+    display: flex; /* Activa Flexbox */
+    flex-direction: column; /* Apila el contenido en columna */
+    border-radius: 5px;
+    /* padding: 7px;  */
+    /* padding-top: 0px;  */
+    padding: 7px; /* Padding mínimo para toda la tarjeta */
+
+    margin: 1px; 
+    width: 125px; 
+    height: auto;
+    min-height: 70px; 
+    /* max-height: 70px; */
+    text-align: left;
+    position: relative;
+    border: 3px solid;
+    background-color: rgb(200, 197, 197);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    color: #333;
+}
+
+/* .character h2 {
+    margin: 0 0 5px;
+} */
+
+.character p {
+    margin-top: 0;
+    margin-bottom: 0; /* Elimina el espacio debajo del párrafo */
+
+}
+
+.character h4 {
+    margin-top: 0; /* Elimina el espacio superior del h4 */
+    margin-bottom: 0; 
+}
+
+
+/* Colores de los bordes de las tarjetas de personajes */
+.character-1-5 {
+    border-color: #FFFF00; /* Color del borde amarillo */
+   
+}
+
+
+.character-6-10 {
+    border-color: #00FF00; /* Borde verde */
+}
+
+.character-11-15 {
+    border-color: #00BFFF; /* Borde azul cielo */
+}
+
+/* Ajustes para pantallas medianas */
+@media (max-width: 768px) {
+    .range {
+        width: 70%; 
+    }
+
+    .characters-container {
+        width: 70%;
+    }
+
+    .character {
+        width: 110px; 
+        min-height: 60px;
+    }
+}
+
+/* Ajustes para pantallas pequeñas*/
+@media (max-width: 480px) {
+    .range {
+        width: 95%; 
+    }
+
+    .characters-container {
+        width: 95%; 
+    }
+
+    .character {
+        width: 100px; 
+        min-height: 60px; 
+    }
+
+    h1 {
+        font-size: 1.5rem; 
+    }
+}
+
+/* Opcional: ajuste para pantallas pequeñas */
+/* @media (max-width: 480px) {
+    .footer-content p {
+        font-size: 0.8rem; 
+    }
+} */
+
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+   
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    left: 0;
+}
+
+/* .footer-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+} */
+
+/* .footer-content p {
+    margin: 5px 0; 
+    font-size: 0.9rem;
+} */
+
+
+
+.swal2-popup {
+    background-image: url('../img/yoda.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.yoda-alert {
+    background-color: rgba(34, 49, 34, 0.85); /* Fondo oscuro verde */
+    color: #f0e68c; /* Texto amarillo claro */
+}
+
+.swal2-title {
+    color: #e6db74; /* Color del título */
+}
+
+.swal2-confirm {
+    background-color: #6b8e23; /* Color del botón */
+    color: white;
+}
+
+
+

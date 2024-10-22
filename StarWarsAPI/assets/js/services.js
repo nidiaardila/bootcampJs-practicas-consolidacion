@@ -1,7 +1,4 @@
-// Archivo: services.js
-
 // services.js
-
 const BASE_URL = 'https://swapi.dev/api/people';
 
 // Función para obtener los datos del personaje desde la API

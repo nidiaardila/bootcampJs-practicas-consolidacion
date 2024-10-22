@@ -1,6 +1,4 @@
 // state.js
-
-// Estado de los personajes por rango
 export const state = {
     '1-5': createCharacterGenerator(1, 5),
     '6-10': createCharacterGenerator(6, 10),
